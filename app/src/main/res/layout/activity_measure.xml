@@ -1,0 +1,150 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical">
+
+    <com.google.android.material.appbar.MaterialToolbar
+        android:id="@+id/toolbar"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        app:navigationContentDescription="@string/back"
+        app:navigationIcon="@drawable/ic_back"
+        app:title="@string/quick_measure" />
+
+    <ScrollView
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:gravity="center_horizontal"
+            android:orientation="vertical"
+            android:paddingHorizontal="20dp"
+            android:paddingBottom="16dp">
+
+            <TextView
+                android:id="@+id/status"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:gravity="center"
+                android:textColor="@color/accent"
+                android:textSize="18sp"
+                android:textStyle="bold"
+                tools:text="@string/listening" />
+
+            <TextView
+                android:id="@+id/number"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:fontFeatureSettings="tnum"
+                android:includeFontPadding="false"
+                android:maxLines="1"
+                android:textSize="@dimen/number"
+                android:textStyle="bold"
+                tools:text="97" />
+
+            <TextView
+                android:id="@+id/deviation"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:gravity="center"
+                android:textSize="20sp"
+                android:textStyle="bold"
+                tools:text="kgf · Loose 13 (−12%)" />
+
+            <TextView
+                android:id="@+id/hz"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="4dp"
+                android:gravity="center"
+                android:textColor="@color/ink"
+                android:textSize="20sp"
+                tools:text="373.3 Hz" />
+
+            <TextView
+                android:id="@+id/targetValue"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="16dp"
+                android:layout_marginBottom="4dp"
+                android:gravity="center"
+                android:textColor="@color/accent"
+                android:textSize="18sp"
+                android:textStyle="bold"
+                tools:text="Target 110 kgf" />
+
+            <com.spoketension.stft.ui.RulerView
+                android:id="@+id/target"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content" />
+
+            <TextView
+                android:id="@+id/lastThree"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="8dp"
+                android:gravity="center"
+                android:textColor="@color/ink"
+                android:textSize="18sp"
+                tools:text="Latest: 82 · 91 · 97" />
+
+            <TextView
+                android:id="@+id/spec"
+                style="@style/Label"
+                android:layout_marginTop="8dp"
+                android:gravity="center"
+                tools:text="Front · 263 mm · 2.0 mm · Steel" />
+
+            <TextView
+                style="@style/Label"
+                android:layout_marginTop="4dp"
+                android:gravity="center"
+                android:text="@string/hint" />
+
+            <TextView
+                android:id="@+id/experimental"
+                style="@style/Label"
+                android:layout_marginTop="4dp"
+                android:gravity="center"
+                android:text="@string/experimental_short"
+                android:textColor="@color/off"
+                android:textStyle="bold" />
+        </LinearLayout>
+    </ScrollView>
+
+    <TextView
+        android:id="@+id/message"
+        style="@style/Note"
+        android:layout_marginHorizontal="20dp"
+        android:layout_marginTop="8dp"
+        android:layout_marginBottom="8dp"
+        android:textSize="16sp"
+        tools:text="@string/jump" />
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginHorizontal="20dp"
+        android:layout_marginBottom="12dp"
+        android:baselineAligned="false"
+        android:orientation="horizontal">
+
+        <Button
+            android:id="@+id/retry"
+            style="@style/HalfButton"
+            android:layout_marginEnd="12dp"
+            android:text="@string/retry"
+            android:tooltipText="@string/retry_help" />
+
+        <Button
+            android:id="@+id/listen"
+            style="@style/HalfButton"
+            android:text="@string/pause" />
+    </LinearLayout>
+</LinearLayout>

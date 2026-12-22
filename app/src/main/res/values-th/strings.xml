@@ -1,0 +1,67 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">วัดความตึงซี่ล้อ</string>
+    <string name="quick_measure">วัดด่วน</string>
+    <string name="back">กลับ</string>
+    <string name="language">ภาษา</string>
+    <string name="language_system">ตามเครื่อง</string>
+    <string name="history">ประวัติ</string>
+    <string name="wheel">ล้อ</string>
+    <string name="front">ล้อหน้า</string>
+    <string name="rear">ล้อหลัง (ทดลอง)</string>
+    <string name="rear_short">ล้อหลัง</string>
+    <string name="length">ความยาวช่วงที่สั่น</string>
+    <string name="length_help" formatted="false">เฉพาะช่วงที่สั่นจริง ไม่ใช่ความยาวซี่ทั้งเส้น ใส่ผิด 1% ค่า kgf จะผิด 2%</string>
+    <string name="diameter">ความหนา</string>
+    <string name="material">วัสดุ</string>
+    <string name="steel">เหล็ก</string>
+    <string name="aluminium">อะลูมิเนียม</string>
+    <string name="titanium">ไทเทเนียม</string>
+    <string name="value_mm">%1$s มม.</string>
+    <string name="experimental">ทดลอง: ทดสอบแล้วเฉพาะล้อหน้า ซี่เหล็กหนา 2.0 มม. ช่วงที่สั่น 263 มม. ถ้าตั้งค่าต่างจากนี้ ค่า kgf อาจคลาดเคลื่อนมาก</string>
+    <string name="experimental_short">ทดลอง · ค่า kgf อาจคลาดเคลื่อนมาก</string>
+    <string name="start">เริ่มวัด</string>
+    <string name="listening">กำลังฟัง… ดีดซี่ได้เลย</string>
+    <string name="paused">หยุดฟังอยู่</string>
+    <string name="idle">เงียบเกิน 30 วินาที จึงหยุดฟัง</string>
+    <string name="mic_silent">ไม่มีเสียงเข้าไมค์ ไมค์อาจถูกปิดไว้หรือแอปอื่นใช้อยู่</string>
+    <string name="mic_failed">เปิดไมค์ไม่ได้ ปิดแอปอื่นที่ใช้ไมค์อยู่ แล้วกดฟังต่อ</string>
+    <string name="mic_permission">อนุญาตให้ใช้ไมค์ก่อน แอปจึงจะฟังเสียงซี่ได้</string>
+    <string name="allow_mic">อนุญาตไมค์</string>
+    <string name="listen">ฟังต่อ</string>
+    <string name="pause">หยุดฟัง</string>
+    <string name="retry">Retry</string>
+    <string name="retry_help">ไม่นับค่าล่าสุด</string>
+    <string name="loose">หย่อน %1$d (%2$s)</string>
+    <string name="tight">ตึงเกิน %1$d (%2$s)</string>
+    <string name="near">ใกล้เป้า (%1$s)</string>
+    <string name="target">เป้า %1$d kgf</string>
+    <string name="target_name">เป้า</string>
+    <string name="last_three">ค่าที่ผ่านมา: ^1</string>
+    <string name="no_pluck">จับเสียงดีดไม่ได้ ดีดซี่เดิมอีกครั้ง</string>
+    <string name="too_short">เสียงสั้นเกินไป ดีดใหม่แล้วปล่อยให้ซี่สั่น</string>
+    <string name="no_tone">เสียงนี้ไม่กังวานแบบซี่ล้อ ถือมือถือให้ใกล้ขึ้นแล้วดีดใหม่</string>
+    <string name="background">เสียงนี้ดังอยู่ก่อนดีดแล้ว อาจเป็นพัดลมหรือเครื่องจักร ปิดหรือย้ายที่ แล้วดีดใหม่</string>
+    <string name="below_range">ซี่นี้อาจหย่อนมาก ต่ำกว่า 30 kgf ที่แอปอ่านได้ ขันให้ตึงขึ้นเล็กน้อยแล้วดีดใหม่</string>
+    <string name="unsure">มีสองโทนที่มีโอกาสถูกพอๆ กัน ค่านี้อาจผิด ดีดซ้ำเพื่อเช็ก</string>
+    <string name="jump" formatted="false">ต่างจากค่าก่อนหน้าเกิน 20% ถ้ายังไม่ได้หมุนปรับ ให้ดีดซ้ำ</string>
+    <string name="save_failed">บันทึกไม่ได้ พื้นที่ในเครื่องอาจเต็ม</string>
+    <string name="hint">อ่านได้ราว 30–190 kgf อย่าพูดระหว่างวัด</string>
+    <string name="warning">ควรดีดซ้ำเพื่อเช็ก</string>
+    <string name="history_empty">ยังไม่มีข้อมูล ทุกครั้งที่ดีดจะเก็บไว้ที่นี่</string>
+    <string name="rejected">อ่านค่าไม่ได้</string>
+    <string name="retried">ไม่นับ</string>
+    <string name="export">ส่งออก ZIP</string>
+    <string name="exporting">กำลังส่งออก…</string>
+    <string name="exported">ส่งออกแล้ว</string>
+    <string name="export_failed">ส่งออกไม่สำเร็จ ลองเลือกที่เก็บอื่น</string>
+    <string name="pluck">รายละเอียดการดีด</string>
+    <string name="play">ฟังเสียง</string>
+    <string name="audio_missing">ไม่พบไฟล์เสียง หรือไฟล์เสีย</string>
+    <string name="spectrum">ความดังตามความถี่ (Hz) ช่วงหลังดีด</string>
+    <string name="spectrum_description">กราฟความถี่ โทนที่เลือกคือ %1$s Hz</string>
+    <string name="candidates">โทนที่เป็นไปได้</string>
+    <string name="candidates_help">เลือกโทนที่คะแนนสูงสุด เว้นแต่โทนที่ความถี่ครึ่งหนึ่งดังเท่ากันหรือดังกว่า</string>
+    <string name="tone_level">ความดัง (dB)</string>
+    <string name="tone_score">คะแนน</string>
+</resources>

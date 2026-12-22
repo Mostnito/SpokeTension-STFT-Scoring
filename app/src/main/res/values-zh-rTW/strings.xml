@@ -1,0 +1,67 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">輻條張力</string>
+    <string name="quick_measure">快速量測</string>
+    <string name="back">返回</string>
+    <string name="language">語言</string>
+    <string name="language_system">跟隨手機設定</string>
+    <string name="history">紀錄</string>
+    <string name="wheel">輪子</string>
+    <string name="front">前輪</string>
+    <string name="rear">後輪（實驗）</string>
+    <string name="rear_short">後輪</string>
+    <string name="length">振動長度</string>
+    <string name="length_help" formatted="false">只算實際振動的部分，不是整根輻條的長度。這裡差 1%，kgf 就會差 2%。</string>
+    <string name="diameter">粗細</string>
+    <string name="material">材質</string>
+    <string name="steel">鋼</string>
+    <string name="aluminium">鋁</string>
+    <string name="titanium">鈦</string>
+    <string name="value_mm">%1$s mm</string>
+    <string name="experimental">實驗功能：目前只在前輪驗證過（鋼製輻條，粗 2.0 mm，振動長度 263 mm）。其他設定的 kgf 可能誤差很大。</string>
+    <string name="experimental_short">實驗功能 · kgf 可能誤差很大</string>
+    <string name="start">開始量測</string>
+    <string name="listening">聆聽中… 請撥動輻條</string>
+    <string name="paused">已暫停</string>
+    <string name="idle">安靜超過 30 秒，已停止聆聽</string>
+    <string name="mic_silent">麥克風沒有聲音，可能被關閉或正由其他 App 使用。</string>
+    <string name="mic_failed">無法開啟麥克風。請關閉正在使用麥克風的 App，再繼續聆聽。</string>
+    <string name="mic_permission">請允許使用麥克風，App 才能聽到輻條的聲音。</string>
+    <string name="allow_mic">允許使用</string>
+    <string name="listen">繼續聆聽</string>
+    <string name="pause">暫停</string>
+    <string name="retry">重測</string>
+    <string name="retry_help">不計入最新的讀數</string>
+    <string name="loose">偏鬆 %1$d（%2$s）</string>
+    <string name="tight">偏緊 %1$d（%2$s）</string>
+    <string name="near">接近目標（%1$s）</string>
+    <string name="target">目標 %1$d kgf</string>
+    <string name="target_name">目標</string>
+    <string name="last_three">最近幾次：^1</string>
+    <string name="no_pluck">沒有抓到撥動的聲音，請再撥一次同一根輻條。</string>
+    <string name="too_short">聲音太短。請再撥一次，讓輻條自然振動。</string>
+    <string name="no_tone">這個聲音不像輻條的振動。請把手機靠近一點，再撥一次。</string>
+    <string name="background">撥動之前就有這個聲音，可能是風扇或機器。請關掉或換個地方，再撥一次。</string>
+    <string name="below_range">這根輻條可能很鬆，低於 App 能量測的 30 kgf。請稍微鎖緊，再撥一次。</string>
+    <string name="unsure">有兩個音高的可能性很接近，這個值可能不對。請再撥一次確認。</string>
+    <string name="jump" formatted="false">和前一次相差超過 20%。如果還沒調整輻條，請再撥一次。</string>
+    <string name="save_failed">無法儲存，手機空間可能已滿。</string>
+    <string name="hint">可量測約 30–190 kgf，量測時請保持安靜。</string>
+    <string name="warning">建議再撥一次確認</string>
+    <string name="history_empty">還沒有紀錄。每次撥動都會儲存在這裡。</string>
+    <string name="rejected">沒有讀數</string>
+    <string name="retried">不計入</string>
+    <string name="export">匯出 ZIP</string>
+    <string name="exporting">匯出中…</string>
+    <string name="exported">已匯出</string>
+    <string name="export_failed">匯出失敗，請改選其他位置再試一次。</string>
+    <string name="pluck">撥動詳細資料</string>
+    <string name="play">播放聲音</string>
+    <string name="audio_missing">找不到聲音檔，或檔案已損壞。</string>
+    <string name="spectrum">撥動後各頻率（Hz）的音量</string>
+    <string name="spectrum_description">頻譜圖，選出的音高為 %1$s Hz</string>
+    <string name="candidates">候選音高</string>
+    <string name="candidates_help">選分數最高的音；但如果有另一個音，頻率只有它的一半，而且至少一樣大聲，就改選那個音。</string>
+    <string name="tone_level">音量（dB）</string>
+    <string name="tone_score">分數</string>
+</resources>

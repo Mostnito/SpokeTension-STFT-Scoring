@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="surface">#FFFFFF</color>
+    <color name="ink">#16213A</color>
+    <color name="ink_soft">#58647D</color>
+    <color name="line">#CBD5E3</color>
+    <color name="accent">#1C5DB9</color>
+    <color name="on_accent">#FFFFFF</color>
+    <color name="near">#237A4B</color>
+    <color name="off">#A85F00</color>
+    <color name="far">#C2332B</color>
+    <color name="note_bg">#FFF5E2</color>
+    <color name="icon_bg">#1C5DB9</color>
+    <bool name="light_bars">true</bool>
+</resources>

@@ -1,0 +1,73 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Spoke Tension</string>
+    <string name="quick_measure">Quick measure</string>
+    <string name="back">Back</string>
+    <string name="language">Language</string>
+    <string name="language_system">Same as phone</string>
+    <string name="history">History</string>
+    <string name="wheel">Wheel</string>
+    <string name="front">Front</string>
+    <string name="rear">Rear (experimental)</string>
+    <string name="rear_short">Rear</string>
+    <string name="length">Vibrating length</string>
+    <string name="length_help" formatted="false">Only the part that vibrates, not the full spoke. 1% off here makes the kgf 2% off.</string>
+    <string name="diameter">Thickness</string>
+    <string name="material">Material</string>
+    <string name="steel">Steel</string>
+    <string name="aluminium">Aluminium</string>
+    <string name="titanium">Titanium</string>
+    <string name="value_mm">%1$s mm</string>
+    <string name="spec" translatable="false">%1$s · %2$s · %3$s · %4$s</string>
+    <string name="experimental">Experimental: checked only on a front wheel with steel spokes, 2.0 mm thick, vibrating length 263 mm. With other settings the kgf can be far off.</string>
+    <string name="experimental_short">Experimental · kgf can be far off</string>
+    <string name="start">Start measuring</string>
+    <string name="listening">Listening… pluck the spoke</string>
+    <string name="paused">Paused</string>
+    <string name="idle">Stopped after 30 s of quiet</string>
+    <string name="mic_silent">No sound from the microphone. It may be blocked or used by another app.</string>
+    <string name="mic_failed">Could not open the microphone. Close other apps that use it, then listen again.</string>
+    <string name="mic_permission">Allow the microphone so the app can hear the spoke.</string>
+    <string name="allow_mic">Allow mic</string>
+    <string name="listen">Listen</string>
+    <string name="pause">Pause</string>
+    <string name="retry">Retry</string>
+    <string name="retry_help">Do not count the latest reading</string>
+    <string name="kgf" translatable="false">kgf</string>
+    <string name="loose">Loose %1$d (%2$s)</string>
+    <string name="tight">Tight %1$d (%2$s)</string>
+    <string name="near">Close to target (%1$s)</string>
+    <string name="value_hz" translatable="false">%1$s Hz</string>
+    <string name="value_kgf" translatable="false">%1$d kgf</string>
+    <string name="target">Target %1$d kgf</string>
+    <string name="target_name">Target</string>
+    <string name="last_three">Latest: ^1</string>
+    <string name="no_pluck">Did not catch the pluck. Pluck the same spoke again.</string>
+    <string name="too_short">The sound was too short. Pluck again and let the spoke ring.</string>
+    <string name="no_tone">That did not ring like a spoke. Hold the phone closer and pluck again.</string>
+    <string name="background">That tone was already there before the pluck, perhaps a fan or a motor. Turn it off or move away, then pluck again.</string>
+    <string name="below_range">This spoke may be very loose, below the 30 kgf the app can read. Tighten it a little and pluck again.</string>
+    <string name="unsure">Two tones were almost equally likely, so this could be the wrong one. Pluck again to check.</string>
+    <string name="jump" formatted="false">More than 20% from the previous reading. If you did not turn the nipple, pluck again.</string>
+    <string name="save_failed">Could not save. The phone storage may be full.</string>
+    <string name="hint">Reads about 30 to 190 kgf. Keep quiet while measuring.</string>
+    <string name="warning">Pluck again to check</string>
+    <string name="history_empty">No plucks yet. Every pluck you measure is kept here.</string>
+    <string name="rejected">No reading</string>
+    <string name="retried">Not counted</string>
+    <string name="export">Export ZIP</string>
+    <string name="exporting">Exporting…</string>
+    <string name="exported">Exported</string>
+    <string name="export_failed">Export failed. Choose another place and try again.</string>
+    <string name="pluck">Pluck details</string>
+    <string name="play">Play sound</string>
+    <string name="audio_missing">The sound file is missing or damaged.</string>
+    <string name="spectrum">Loudness by frequency (Hz), just after the pluck</string>
+    <string name="spectrum_description">Spectrum with the chosen tone at %1$s Hz</string>
+    <string name="candidates">Candidate tones</string>
+    <string name="candidates_help">The highest score is chosen, unless a tone at half its pitch is at least as loud.</string>
+    <string name="tone_hz" translatable="false">Hz</string>
+    <string name="tone_level">Loudness (dB)</string>
+    <string name="tone_score">Score</string>
+    <string name="chosen" translatable="false">✓ %1$s</string>
+</resources>

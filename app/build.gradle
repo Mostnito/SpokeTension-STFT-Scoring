@@ -1,0 +1,50 @@
+plugins { id 'com.android.application' }
+
+android {
+    namespace 'com.spoketension.stft'
+    compileSdk 36
+
+    defaultConfig {
+        applicationId 'com.spoketension.stft'
+        minSdk 26
+        targetSdk 36
+        versionCode 1
+        versionName '1.0'
+        testInstrumentationRunner 'androidx.test.runner.AndroidJUnitRunner'
+    }
+
+    buildFeatures {
+        viewBinding true
+        buildConfig true
+    }
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_17
+        targetCompatibility JavaVersion.VERSION_17
+    }
+    androidResources {
+        // The three languages of the app. Other translations that come with libraries are left out.
+        localeFilters += ['en', 'th', 'zh-rTW']
+    }
+    sourceSets {
+        androidTest.assets.srcDirs += 'src/test/resources'  // the same real clips
+    }
+    bundle {
+        // The language can be changed inside the app, so every language must be installed.
+        language { enableSplit = false }
+    }
+}
+
+dependencies {
+    implementation 'androidx.appcompat:appcompat:1.7.0'
+    implementation 'com.google.android.material:material:1.12.0'
+
+    testImplementation 'junit:junit:4.13.2'
+    androidTestImplementation 'androidx.test.ext:junit:1.2.1'
+    androidTestImplementation 'androidx.test:runner:1.6.2'
+    androidTestImplementation 'androidx.test:rules:1.6.1'
+}
+
+tasks.withType(JavaCompile).configureEach { options.encoding = 'UTF-8' }
+
+// Lets the clip tests run again when they are pointed at another folder (see Clips.java).
+tasks.withType(Test).configureEach { inputs.property('clipsDir', System.getenv('CLIPS_DIR') ?: '') }
