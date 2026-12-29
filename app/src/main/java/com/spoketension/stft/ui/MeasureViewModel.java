@@ -4,6 +4,7 @@ import android.app.Application;
 import android.os.Build;
 import android.os.Handler;
 import android.os.Looper;
+import android.os.SystemClock;
 import android.os.VibrationEffect;
 import android.os.Vibrator;
 import android.util.Log;
@@ -20,13 +21,18 @@ import com.spoketension.stft.data.PluckStore;
 import com.spoketension.stft.dsp.PluckAnalyzer;
 import com.spoketension.stft.dsp.PluckResult;
 import com.spoketension.stft.dsp.Tone;
+import com.spoketension.stft.model.Calibration;
 import com.spoketension.stft.model.Pluck;
 import com.spoketension.stft.model.Readings;
 import com.spoketension.stft.model.Spoke;
 
+import java.util.ArrayList;
+import java.util.HashMap;
 import java.util.List;
 import java.util.Locale;
+import java.util.Map;
 import java.util.StringJoiner;
+import java.util.TreeMap;
 import java.util.UUID;
 
 /** One measuring session. Survives rotation. Everything runs on the main thread, except the store. */
@@ -47,9 +53,15 @@ public final class MeasureViewModel extends AndroidViewModel {
     private String session;
     private Listener listener;
 
+    private Map<String, Readings> bySpoke;             // null until the stored plucks of this session are loaded
+    private Map<String, Calibration> calibrations;     // null until loaded
+    private final TreeMap<Long, String> chosen = new TreeMap<>();  // which spoke was chosen from when on
+
     Spoke spoke;
+    double celsius;
+    String spokeName = "";         // empty when the user did not say which spoke it is
     int target;
-    Readings readings;             // null until the stored plucks of this session are loaded
+    Readings readings;             // of this spoke; null until they are loaded
     Mic mic = Mic.PAUSED;
     boolean wantsToListen = true;  // false after Pause, so that coming back to the screen does not start the microphone
     Pluck latest;                  // the newest pluck, also when it was rejected; null after Retry
@@ -69,17 +81,71 @@ public final class MeasureViewModel extends AndroidViewModel {
     }
 
     /** Does nothing when the session is already open. */
-    void open(String session, Spoke spoke) {
+    void open(String session, Spoke spoke, double celsius, String spokeName) {
         if (this.session != null) return;
         this.session = session;
         this.spoke = spoke;
+        this.celsius = celsius;
+        this.spokeName = spokeName;
+        chosen.put(0L, spokeName);
         PluckStore.IO.execute(() -> {
-            List<Pluck> stored = store.session(session);  // not empty when Android had closed the app in the background
+            Map<String, List<Pluck>> stored = new HashMap<>();
+            for (Pluck p : store.session(session))  // not empty when Android had closed the app in the background
+                stored.computeIfAbsent(p.spokeName, x -> new ArrayList<>()).add(p);
             main.post(() -> {
-                readings = new Readings(stored);
+                bySpoke = new HashMap<>();
+                stored.forEach((name, plucks) -> bySpoke.put(name, new Readings(plucks)));
+                readings = of(this.spokeName);
+                correctAll();
                 changed();
             });
         });
+    }
+
+    private Readings of(String name) {
+        return bySpoke.computeIfAbsent(name, x -> new Readings(new ArrayList<>()));
+    }
+
+    /** Also when coming back from the gauge screen: the plucks of this session then follow the new comparison. */
+    void loadCalibrations() {
+        PluckStore.IO.execute(() -> {
+            Map<String, Calibration> all = store.calibrations();
+            main.post(() -> {
+                calibrations = all;
+                correctAll();
+                changed();
+            });
+        });
+    }
+
+    /** The stored rows follow, so that the history and the export say the same as this screen. */
+    private void correctAll() {
+        if (bySpoke == null || calibrations == null) return;
+        for (Readings r : bySpoke.values()) for (Pluck p : r.all()) {
+            double before = p.offset;
+            correct(p);
+            double offset = p.offset, now = p.now, at20 = p.at20;
+            if (Double.compare(before, offset) != 0) write(() -> store.updateOffset(p.id, offset, now, at20));
+        }
+    }
+
+    private void correct(Pluck p) {
+        Calibration c = calibration(p.spokeName);
+        if (p.status != Pluck.Status.REJECTED) p.correct(c != null && c.fits(spoke) ? c.offset() : Double.NaN);
+    }
+
+    /** Null when this spoke was never compared with a gauge. Only to be used when it fits the settings. */
+    Calibration calibration(String name) {
+        return calibrations == null ? null : calibrations.get(name);
+    }
+
+    void choose(String name) {
+        if (name.equals(spokeName)) return;
+        chosen.put(SystemClock.elapsedRealtime(), name);
+        spokeName = name;
+        latest = null;
+        if (bySpoke != null) readings = of(name);
+        changed();
     }
 
     boolean isListening() {
@@ -162,12 +228,17 @@ public final class MeasureViewModel extends AndroidViewModel {
     }
 
     private void add(PluckResult r, short[] pcm, String micSource) {
+        // A pluck is reported about 0.4 s late. Until then the user may already have gone on to the next spoke.
+        long plucked = SystemClock.elapsedRealtime() - (pcm.length - Math.max(0, r.pluck)) * 1000L / PluckAnalyzer.FS;
+        String name = chosen.floorEntry(plucked).getValue();
         boolean ok = r.status == PluckResult.Status.OK;
         Pluck p = new Pluck();
         p.id = UUID.randomUUID().toString();
         p.session = session;
         p.time = System.currentTimeMillis();
         p.spoke = spoke;
+        p.spokeName = name;
+        p.celsius = celsius;
         p.target = target;
         p.status = ok ? Pluck.Status.OK : Pluck.Status.REJECTED;
         p.reason = ok ? "" : r.status.name();
@@ -187,8 +258,10 @@ public final class MeasureViewModel extends AndroidViewModel {
         p.algorithm = PluckAnalyzer.VERSION;
         p.appVersion = BuildConfig.VERSION_NAME;
 
-        readings.add(p);
-        latest = p;
+        correct(p);
+
+        of(name).add(p);
+        if (name.equals(spokeName)) latest = p;
         vibrate(ok);
         letScreenReaderSpeak();
         changed();

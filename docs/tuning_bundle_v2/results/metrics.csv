@@ -1,0 +1,9 @@
+test,spokes,MAE_kgf,RMSE_kgf,MAPE_pct,bias_kgf
+"front wheel: scoring, stored weights, string model",20,1.53,1.89,2.15,-0.68
+"front wheel: loudest tone only, string model",20,2.09,3.05,3.19,-1.23
+"front wheel: scoring, stored weights, simply supported model",20,2.96,3.45,4.23,-2.96
+three apps: Our app,3,1.34,1.48,1.95,-1.34
+three apps: SpokeTune,3,7.79,9.85,9.19,7.26
+three apps: Spoke Tensioner,3,10.01,10.47,15.97,-0.80
+temperature test: app vs gauge at 20 C,3,1.92,2.34,2.96,-1.92
+temperature test: app vs gauge at 24 C,3,3.43,3.90,4.59,-2.47

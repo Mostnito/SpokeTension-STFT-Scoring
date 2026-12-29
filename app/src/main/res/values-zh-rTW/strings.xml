@@ -64,4 +64,41 @@
     <string name="candidates_help">選分數最高的音；但如果有另一個音，頻率只有它的一半，而且至少一樣大聲，就改選那個音。</string>
     <string name="tone_level">音量（dB）</string>
     <string name="tone_score">分數</string>
+    <string name="temperature">輪子溫度</string>
+    <string name="temperature_help">輪框和輻條的溫度。輪子在室內放得夠久、溫度一致時，可以用室溫；剛騎完、煞車後或曬過太陽時請先不要量。用來換算成 20 °C 時的張力，再和目標比較。</string>
+    <string name="temperature_range">只在 20–24 °C 實際測試過。離這個範圍越遠，20 °C 的換算值越不確定。</string>
+    <string name="kgf_now">目前張力 kgf（%1$s）</string>
+    <string name="at_20">20 °C 時 %1$d kgf</string>
+    <string name="target_20">目標 %1$d kgf（20 °C）</string>
+    <string name="no_spoke">不指定輻條</string>
+    <string name="choose_spoke">量哪一根輻條？</string>
+    <string name="previous_spoke">上一根輻條</string>
+    <string name="next_spoke">下一根輻條</string>
+    <string name="step_sound">聲音 %1$s kgf</string>
+    <string name="step_gauge">張力計修正 %1$s</string>
+    <string name="step_20">換算 20 °C %1$s</string>
+    <string name="enter_gauge">輸入張力計讀數</string>
+    <string name="gauge_title">張力計讀數 · %1$s</string>
+    <string name="gauge_help">撥動後立刻用張力計量同一根輻條，溫度要相同。如果轉動過輻條帽，請先重新撥動 5 次。App 會把差值記在這個輻條名稱下，之後每次都會加上去。換量別的輪子時，請輸入新的讀數，或選「不指定輻條」。</string>
+    <string name="gauge_app">App 讀到 %1$s kgf（%2$d 次的中位數）</string>
+    <string name="gauge_more">請先返回，撥動這根輻條，直到有 %1$d 次讀數和最近一次相近。目前 %2$d 次。</string>
+    <string name="gauge_dial">錶盤（0.01 mm）</string>
+    <string name="gauge_kgf_hint">張力（kgf）</string>
+    <string name="side_a">A 面</string>
+    <string name="side_b">B 面</string>
+    <string name="dial_reading">%1$s 第 %2$d 次</string>
+    <string name="dial_help">例如 312 代表 3.12 mm。兩面都要輸入，每面一個讀數就夠。使用本團隊的張力計曲線，適用於 50–150 kgf。</string>
+    <string name="gauge_result">張力計 %1$s kgf，App 會把這根輻條的讀數修正 %2$s kgf。</string>
+    <string name="gauge_large" formatted="false">相差超過 10%。儲存前請檢查數字和振動長度。</string>
+    <string name="gauge_refused" formatted="false">相差超過 30%，無法儲存。請檢查數字、振動長度，以及是不是同一根輻條。</string>
+    <string name="gauge_existing">使用中：%1$s kgf，修正 %2$s kgf（%3$s）</string>
+    <string name="gauge_remove">停用</string>
+    <string name="save">儲存</string>
+    <string name="gauge_old" formatted="false">這根輻條和輸入張力計讀數時相比，已變化超過 20%，修正值可能不再適用。請重新輸入張力計讀數。</string>
+    <string name="temperature_never">尚未設定，請滑到輪子的溫度。</string>
+    <string name="temperature_old">%1$s設定的，開始前請確認。</string>
+    <string name="spoke_names">F 前輪、B 後輪、L 左、R 右。每次都從同一個位置數 01，例如氣嘴孔後的第一根。</string>
+    <string name="gauge_choose">選擇輻條以使用張力計讀數</string>
+    <string name="gauge_other">這根輻條的張力計讀數是在其他設定（%1$s）下輸入的，現在不使用。需要的話請重新輸入。</string>
+    <string name="dial_missing">每面至少輸入一個讀數，範圍 200–450。</string>
 </resources>

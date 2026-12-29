@@ -1,0 +1,2 @@
+test,spokes,MAE_kgf,RMSE_kgf,MAPE_pct,bias_kgf
+"leave one spoke out, weights learned again",20,1.47,1.84,2.07,-0.60

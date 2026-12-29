@@ -3,7 +3,7 @@ package com.spoketension.stft.model;
 import java.util.ArrayList;
 import java.util.List;
 
-/** The plucks of one session and the rules around them: the latest good one counts, Retry goes back one. */
+/** The plucks of one spoke in one session and the rules around them: the latest good one counts, Retry goes back one. */
 public final class Readings {
     /** Below this the runner-up tone is a real possibility. Flags 9 of the 198 front clips, 3 of the 6 that were over 10 % off. */
     static final double UNSURE_MARGIN = .8;
@@ -13,6 +13,11 @@ public final class Readings {
 
     public Readings(List<Pluck> stored) {
         all.addAll(stored);
+    }
+
+    /** Oldest first. */
+    public List<Pluck> all() {
+        return all;
     }
 
     /** Sets the warning of an OK pluck and adds it. */

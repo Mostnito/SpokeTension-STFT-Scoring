@@ -64,4 +64,41 @@
     <string name="candidates_help">เลือกโทนที่คะแนนสูงสุด เว้นแต่โทนที่ความถี่ครึ่งหนึ่งดังเท่ากันหรือดังกว่า</string>
     <string name="tone_level">ความดัง (dB)</string>
     <string name="tone_score">คะแนน</string>
+    <string name="temperature">อุณหภูมิล้อ</string>
+    <string name="temperature_help">อุณหภูมิของขอบล้อและซี่ ถ้าล้ออยู่ในห้องนานจนอุ่นเท่ากันแล้ว ใช้อุณหภูมิห้องได้ อย่าวัดทันทีหลังขี่ เบรก หรือตากแดด ใช้คำนวณแรงตึงที่ 20 °C เพื่อเทียบกับเป้า</string>
+    <string name="temperature_range">ทดสอบจริงแค่ช่วง 20–24 °C ยิ่งห่างจากนี้ ค่าที่ 20 °C ยิ่งไม่แน่นอน</string>
+    <string name="kgf_now">kgf ตอนนี้ ที่ %1$s</string>
+    <string name="at_20">ที่ 20 °C: %1$d kgf</string>
+    <string name="target_20">เป้า %1$d kgf ที่ 20 °C</string>
+    <string name="no_spoke">ไม่ระบุซี่</string>
+    <string name="choose_spoke">กำลังวัดซี่ไหน</string>
+    <string name="previous_spoke">ซี่ก่อนหน้า</string>
+    <string name="next_spoke">ซี่ถัดไป</string>
+    <string name="step_sound">จากเสียง %1$s kgf</string>
+    <string name="step_gauge">ปรับตามเครื่องวัด %1$s</string>
+    <string name="step_20">แปลงเป็น 20 °C %1$s</string>
+    <string name="enter_gauge">ใส่ค่าเครื่องวัด</string>
+    <string name="gauge_title">ค่าเครื่องวัด · %1$s</string>
+    <string name="gauge_help">วัดซี่นี้ด้วยเครื่องวัดแรงตึงทันทีหลังดีด ที่อุณหภูมิเดียวกัน ถ้าหมุนหัวซี่ไปแล้ว ให้ดีดใหม่ 5 ครั้งก่อน แอปจะจำส่วนต่างไว้กับชื่อซี่นี้ แล้วบวกให้ทุกครั้งที่วัด ถ้าเปลี่ยนไปวัดล้ออื่น ให้ใส่ค่าใหม่หรือเลือก “ไม่ระบุซี่”</string>
+    <string name="gauge_app">แอปอ่านได้ %1$s kgf (ค่ากลางจาก %2$d ครั้ง)</string>
+    <string name="gauge_more">กลับไปดีดซี่นี้ให้ได้ค่าใกล้กับครั้งล่าสุดครบ %1$d ครั้งก่อน ตอนนี้ได้ %2$d ครั้ง</string>
+    <string name="gauge_dial">หน้าปัด (0.01 มม.)</string>
+    <string name="gauge_kgf_hint">แรงตึง (kgf)</string>
+    <string name="side_a">ด้าน A</string>
+    <string name="side_b">ด้าน B</string>
+    <string name="dial_reading">%1$s ครั้งที่ %2$d</string>
+    <string name="dial_help">เช่น 312 คือ 3.12 มม. ต้องใส่ทั้งสองด้าน ด้านละ 1 ค่าก็พอ แปลงด้วยกราฟเครื่องวัดของทีม ซึ่งทำไว้สำหรับ 50–150 kgf</string>
+    <string name="gauge_result">เครื่องวัดได้ %1$s kgf แอปจะปรับค่าของซี่นี้ %2$s kgf</string>
+    <string name="gauge_large" formatted="false">ต่างกันเกิน 10% เช็กตัวเลขและความยาวช่วงที่สั่นก่อนบันทึก</string>
+    <string name="gauge_refused" formatted="false">ต่างกันเกิน 30% จึงบันทึกไม่ได้ เช็กตัวเลข ความยาวช่วงที่สั่น และดูว่าเป็นซี่เดียวกัน</string>
+    <string name="gauge_existing">ใช้อยู่: %1$s kgf ปรับ %2$s kgf (%3$s)</string>
+    <string name="gauge_remove">เลิกใช้ค่านี้</string>
+    <string name="save">บันทึก</string>
+    <string name="gauge_old" formatted="false">ซี่นี้ตึงหรือหย่อนไปเกิน 20% จากตอนใส่ค่าเครื่องวัด ค่าที่ปรับอาจใช้ไม่ได้แล้ว ควรใส่ค่าเครื่องวัดใหม่</string>
+    <string name="temperature_never">ยังไม่ได้ตั้ง เลื่อนไปที่อุณหภูมิของล้อ</string>
+    <string name="temperature_old">ตั้งไว้เมื่อ %1$s เช็กก่อนเริ่มวัด</string>
+    <string name="spoke_names">F ล้อหน้า, B ล้อหลัง, L ซ้าย, R ขวา เริ่มนับ 01 จากจุดเดิมทุกครั้ง เช่น ซี่แรกถัดจากรูจุ๊บลม</string>
+    <string name="gauge_choose">เลือกซี่เพื่อใช้ค่าเครื่องวัด</string>
+    <string name="gauge_other">ค่าเครื่องวัดของซี่นี้ใส่ไว้ตอนตั้งค่าเป็น %1$s จึงไม่ได้ใช้ตอนนี้ ถ้าจะใช้ ให้ใส่ค่าใหม่</string>
+    <string name="dial_missing">ใส่อย่างน้อยด้านละ 1 ค่า ระหว่าง 200–450</string>
 </resources>

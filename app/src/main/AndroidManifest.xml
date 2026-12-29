@@ -23,6 +23,7 @@
             </intent-filter>
         </activity>
         <activity android:name=".ui.MeasureActivity" android:launchMode="singleTop" android:parentActivityName=".ui.SetupActivity" />
+        <activity android:name=".ui.CalibrateActivity" android:parentActivityName=".ui.MeasureActivity" android:windowSoftInputMode="adjustResize" />
         <activity android:name=".ui.HistoryActivity" android:parentActivityName=".ui.SetupActivity" />
         <activity android:name=".ui.DetailActivity" android:parentActivityName=".ui.HistoryActivity" />
 

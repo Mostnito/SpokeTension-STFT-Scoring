@@ -5,7 +5,7 @@ public final class Spoke {
     /** The spoke that scoring_clean.py was tested on: front wheel, steel, 2.0 mm, 263 mm vibrating length. */
     public static final Spoke TESTED = new Spoke(false, Material.STEEL, 263, 2.0);
 
-    private static final double G = 9.80665;
+    static final double G = 9.80665;
 
     public final boolean rear;
     public final Material material;

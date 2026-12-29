@@ -29,7 +29,6 @@ import com.spoketension.stft.data.Exporter;
 import com.spoketension.stft.data.PluckStore;
 import com.spoketension.stft.databinding.ActivityHistoryBinding;
 import com.spoketension.stft.databinding.ItemPluckBinding;
-import com.spoketension.stft.model.Deviation;
 import com.spoketension.stft.model.Pluck;
 
 import java.io.OutputStream;
@@ -117,12 +116,12 @@ public final class HistoryActivity extends AppCompatActivity {
             Pluck p = plucks.get(position);
             row.ui.reading.setText(Texts.reading(context, p));
             row.ui.reading.setTextColor(getColor(p.status == Pluck.Status.OK
-                    ? Texts.color(new Deviation(p.kgf, p.target).band()) : R.color.ink_soft));
+                    ? Texts.color(Texts.deviation(p, p.target).band()) : R.color.ink_soft));
             String target = Texts.target(context, p);
             row.ui.target.setVisibility(target.isEmpty() ? View.GONE : View.VISIBLE);
             row.ui.target.setText(target);
             row.ui.warning.setVisibility(p.warning == Pluck.Warning.NONE ? View.GONE : View.VISIBLE);
-            row.ui.spec.setText(Texts.spec(context, p.spoke));
+            row.ui.spec.setText(Texts.spec(context, p.spoke, p.celsius));
             String date = DateUtils.formatDateTime(context, p.time,
                     DateUtils.FORMAT_SHOW_DATE | DateUtils.FORMAT_ABBREV_MONTH | DateUtils.FORMAT_NO_YEAR);
             row.ui.time.setText(String.join("\n", date, DateUtils.formatDateTime(context, p.time, DateUtils.FORMAT_SHOW_TIME)));

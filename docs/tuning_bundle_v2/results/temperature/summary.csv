@@ -1,0 +1,15 @@
+﻿method,formula,test,parameters,MAE_kgf,RMSE_kgf,MAPE_pct,MAE_20C,MAE_24C
+0 none,T,nothing tuned,,2.68,3.22,3.77,1.92,3.43
+1 thermal length (physics),T*(1+alpha*dt),nothing tuned,,2.68,3.21,3.77,1.92,3.43
+2 temperature slope,T + c*dt,same data,+0.61795,2.26,2.70,2.97,1.92,2.61
+2 temperature slope,T + c*dt,leave one spoke out,,2.92,3.60,3.72,1.92,3.91
+3 offset,T + b,same data,+2.19519,1.92,2.35,2.28,1.14,2.70
+3 offset,T + b,leave one spoke out,,2.88,3.38,3.43,2.10,3.66
+4 scale,T*(1+a),same data,+0.02618,2.27,2.52,2.97,1.48,3.05
+4 scale,T*(1+a),leave one spoke out,,3.74,4.16,4.69,2.92,4.57
+5 offset + slope,T + b + c*dt,same data,+1.91860 +0.13830,1.92,2.33,2.28,1.23,2.61
+5 offset + slope,T + b + c*dt,leave one spoke out,,2.88,3.50,3.42,1.84,3.91
+6 scale + slope,T*(1 + a + c*dt),same data,+0.02352 +0.00127,2.27,2.51,2.98,1.52,3.02
+6 scale + slope,T*(1 + a + c*dt),leave one spoke out,,3.74,4.34,4.67,2.42,5.05
+3 offset,T + b,tuned on 17 other spokes,+0.67706,2.43,2.80,3.29,1.64,3.21
+4 scale,T*(1+a),tuned on 17 other spokes,+0.00946,2.51,2.82,3.46,1.73,3.30

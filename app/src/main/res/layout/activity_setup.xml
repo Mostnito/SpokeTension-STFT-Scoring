@@ -1,6 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     android:orientation="vertical">
@@ -37,6 +38,31 @@
 
                 <Button android:id="@+id/rear" style="@style/Choice" android:text="@string/rear" />
             </com.google.android.material.button.MaterialButtonToggleGroup>
+
+            <TextView style="@style/Label" android:layout_marginTop="20dp" android:text="@string/temperature" />
+
+            <TextView android:id="@+id/temperatureValue" style="@style/Value" />
+
+            <TextView
+                android:id="@+id/temperatureSet"
+                style="@style/Label"
+                android:layout_marginBottom="6dp"
+                android:textColor="@color/off"
+                tools:text="@string/temperature_old" />
+
+            <com.spoketension.stft.ui.RulerView
+                android:id="@+id/temperature"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content" />
+
+            <TextView style="@style/Label" android:text="@string/temperature_help" />
+
+            <TextView
+                android:id="@+id/temperatureRange"
+                style="@style/Label"
+                android:layout_marginTop="4dp"
+                android:text="@string/temperature_range"
+                android:textColor="@color/off" />
 
             <TextView style="@style/Label" android:layout_marginTop="20dp" android:text="@string/length" />
 

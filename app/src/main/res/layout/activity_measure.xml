@@ -19,102 +19,159 @@
         android:layout_height="0dp"
         android:layout_weight="1">
 
+        <!-- Side by side in landscape, see MeasureActivity. -->
         <LinearLayout
+            android:id="@+id/columns"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:gravity="center_horizontal"
+            android:baselineAligned="false"
             android:orientation="vertical"
             android:paddingHorizontal="20dp"
             android:paddingBottom="16dp">
 
-            <TextView
-                android:id="@+id/status"
+            <LinearLayout
+                android:id="@+id/left"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:gravity="center"
-                android:textColor="@color/accent"
-                android:textSize="18sp"
-                android:textStyle="bold"
-                tools:text="@string/listening" />
+                android:gravity="center_horizontal"
+                android:orientation="vertical">
 
-            <TextView
-                android:id="@+id/number"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:fontFeatureSettings="tnum"
-                android:includeFontPadding="false"
-                android:maxLines="1"
-                android:textSize="@dimen/number"
-                android:textStyle="bold"
-                tools:text="97" />
+                <TextView
+                    android:id="@+id/status"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:gravity="center"
+                    android:textColor="@color/accent"
+                    android:textSize="18sp"
+                    android:textStyle="bold"
+                    tools:text="@string/listening" />
 
-            <TextView
-                android:id="@+id/deviation"
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="horizontal">
+
+                    <Button
+                        android:id="@+id/previous"
+                        style="@style/Flat"
+                        android:contentDescription="@string/previous_spoke"
+                        android:text="◀" />
+
+                    <Button
+                        android:id="@+id/spoke"
+                        style="@style/Flat"
+                        android:layout_width="0dp"
+                        android:layout_weight="1"
+                        tools:text="FL-01" />
+
+                    <Button
+                        android:id="@+id/next"
+                        style="@style/Flat"
+                        android:contentDescription="@string/next_spoke"
+                        android:text="▶" />
+                </LinearLayout>
+
+                <TextView
+                    android:id="@+id/number"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:fontFeatureSettings="tnum"
+                    android:includeFontPadding="false"
+                    android:maxLines="1"
+                    android:textSize="@dimen/number"
+                    android:textStyle="bold"
+                    tools:text="97" />
+
+                <TextView
+                    android:id="@+id/unit"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:gravity="center"
+                    android:textColor="@color/ink"
+                    android:textSize="18sp"
+                    tools:text="kgf now, at 24 °C" />
+
+                <TextView
+                    android:id="@+id/deviation"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:gravity="center"
+                    android:textSize="20sp"
+                    android:textStyle="bold"
+                    tools:text="kgf · Loose 13 (−12%)" />
+
+                <TextView
+                    android:id="@+id/hz"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="4dp"
+                    android:gravity="center"
+                    android:textColor="@color/ink"
+                    android:textSize="20sp"
+                    tools:text="373.3 Hz" />
+            </LinearLayout>
+
+            <LinearLayout
+                android:id="@+id/right"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:gravity="center"
-                android:textSize="20sp"
-                android:textStyle="bold"
-                tools:text="kgf · Loose 13 (−12%)" />
+                android:gravity="center_horizontal"
+                android:orientation="vertical">
 
-            <TextView
-                android:id="@+id/hz"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:layout_marginTop="4dp"
-                android:gravity="center"
-                android:textColor="@color/ink"
-                android:textSize="20sp"
-                tools:text="373.3 Hz" />
+                <TextView
+                    android:id="@+id/targetValue"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="16dp"
+                    android:layout_marginBottom="4dp"
+                    android:gravity="center"
+                    android:textColor="@color/accent"
+                    android:textSize="18sp"
+                    android:textStyle="bold"
+                    tools:text="Target 110 kgf" />
 
-            <TextView
-                android:id="@+id/targetValue"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:layout_marginTop="16dp"
-                android:layout_marginBottom="4dp"
-                android:gravity="center"
-                android:textColor="@color/accent"
-                android:textSize="18sp"
-                android:textStyle="bold"
-                tools:text="Target 110 kgf" />
+                <com.spoketension.stft.ui.RulerView
+                    android:id="@+id/target"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content" />
 
-            <com.spoketension.stft.ui.RulerView
-                android:id="@+id/target"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content" />
+                <TextView
+                    android:id="@+id/lastThree"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="8dp"
+                    android:gravity="center"
+                    android:textColor="@color/ink"
+                    android:textSize="18sp"
+                    tools:text="Latest: 82 · 91 · 97" />
 
-            <TextView
-                android:id="@+id/lastThree"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:layout_marginTop="8dp"
-                android:gravity="center"
-                android:textColor="@color/ink"
-                android:textSize="18sp"
-                tools:text="Latest: 82 · 91 · 97" />
+                <Button
+                    android:id="@+id/gauge"
+                    style="@style/Flat"
+                    android:text="@string/enter_gauge" />
 
-            <TextView
-                android:id="@+id/spec"
-                style="@style/Label"
-                android:layout_marginTop="8dp"
-                android:gravity="center"
-                tools:text="Front · 263 mm · 2.0 mm · Steel" />
+                <TextView
+                    android:id="@+id/spec"
+                    style="@style/Label"
+                    android:layout_marginTop="8dp"
+                    android:gravity="center"
+                    tools:text="Front · 263 mm · 2.0 mm · Steel" />
 
-            <TextView
-                style="@style/Label"
-                android:layout_marginTop="4dp"
-                android:gravity="center"
-                android:text="@string/hint" />
+                <TextView
+                    style="@style/Label"
+                    android:layout_marginTop="4dp"
+                    android:gravity="center"
+                    android:text="@string/hint" />
 
-            <TextView
-                android:id="@+id/experimental"
-                style="@style/Label"
-                android:layout_marginTop="4dp"
-                android:gravity="center"
-                android:text="@string/experimental_short"
-                android:textColor="@color/off"
-                android:textStyle="bold" />
+                <TextView
+                    android:id="@+id/experimental"
+                    style="@style/Label"
+                    android:layout_marginTop="4dp"
+                    android:gravity="center"
+                    android:text="@string/experimental_short"
+                    android:textColor="@color/off"
+                    android:textStyle="bold" />
+            </LinearLayout>
         </LinearLayout>
     </ScrollView>
 

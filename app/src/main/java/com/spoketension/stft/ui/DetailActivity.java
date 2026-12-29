@@ -70,7 +70,10 @@ public final class DetailActivity extends AppCompatActivity {
         String target = Texts.target(this, p);
         ui.target.setVisibility(target.isEmpty() ? View.GONE : View.VISIBLE);
         ui.target.setText(target);
-        ui.spec.setText(Texts.spec(this, p.spoke));
+        String steps = Texts.steps(this, p);
+        ui.steps.setVisibility(steps.isEmpty() ? View.GONE : View.VISIBLE);
+        ui.steps.setText(steps);
+        ui.spec.setText(Texts.spec(this, p.spoke, p.celsius));
         ui.time.setText(DateUtils.formatDateTime(this, p.time,
                 DateUtils.FORMAT_SHOW_DATE | DateUtils.FORMAT_SHOW_YEAR | DateUtils.FORMAT_SHOW_TIME));
         int message = r == null ? R.string.audio_missing : Texts.message(p);

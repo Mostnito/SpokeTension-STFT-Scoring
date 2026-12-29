@@ -28,6 +28,7 @@ import com.spoketension.stft.data.Wav;
 import com.spoketension.stft.dsp.PluckAnalyzer;
 import com.spoketension.stft.model.Pluck;
 import com.spoketension.stft.model.Spoke;
+import com.spoketension.stft.ui.CalibrateActivity;
 import com.spoketension.stft.ui.DetailActivity;
 import com.spoketension.stft.ui.HistoryActivity;
 import com.spoketension.stft.ui.MeasureActivity;
@@ -63,6 +64,7 @@ public class MeasureFlowTest {
     @Before public void clean() {
         app.deleteSharedPreferences("settings");
         PluckStore.get(app).getWritableDatabase().delete("pluck", null, null);
+        PluckStore.get(app).getWritableDatabase().delete("calibration", null, null);
         Listener.opener = c -> mic = new FakeMic(false);
     }
 
@@ -123,6 +125,121 @@ public class MeasureFlowTest {
         Activity detail = open(DetailActivity.class, () -> app.startActivity(intent(DetailActivity.class).putExtra("id", all.get(3).id)));
         waitFor(() -> detail.findViewById(R.id.analysis).getVisibility() == View.VISIBLE);
         shot("8-detail");
+    }
+
+    /** 24 C, five plucks, a gauge reading, and then the next plucks of that spoke and of another one. */
+    @Test public void gaugeAndTemperature() throws Exception {
+        app.getSharedPreferences("settings", Context.MODE_PRIVATE).edit().putInt("temperature", 48).commit();
+        Activity setup = launch(SetupActivity.class);
+        shot("20-setup-24");
+        Activity measure = open(MeasureActivity.class, () -> setup.findViewById(R.id.start).performClick());
+        waitFor(() -> mic != null && text(measure, R.id.status).equals(app.getString(R.string.listening)));
+        assertEquals(app.getString(R.string.gauge_choose), text(measure, R.id.gauge));
+        click(measure, R.id.next);
+        assertEquals("FL-01", text(measure, R.id.spoke));
+
+        for (int i = 0; i < 4; i++) again(measure, i + 1);
+        Activity early = open(CalibrateActivity.class, () -> measure.findViewById(R.id.gauge).performClick());
+        waitFor(() -> text(early, R.id.reading).equals(app.getString(R.string.gauge_more, 5, 4)));
+        assertFalse(early.findViewById(R.id.save).isEnabled());
+        device.runOnMainSync(early::finish);
+        waitFor(() -> text(measure, R.id.status).equals(app.getString(R.string.listening)));
+        again(measure, 5);
+        assertEquals("86", text(measure, R.id.number));       // 86.02 now, 83.57 at 20 C
+        assertTrue(text(measure, R.id.deviation), text(measure, R.id.deviation).contains("84"));
+        shot("21-24-degrees");
+
+        Activity gauge = open(CalibrateActivity.class, () -> measure.findViewById(R.id.gauge).performClick());
+        waitFor(() -> gauge.findViewById(R.id.input).getVisibility() == View.VISIBLE);
+        type(gauge, R.id.kgf, "312");
+        assertFalse(gauge.findViewById(R.id.save).isEnabled());  // far from the app: a dial reading typed as kgf
+        type(gauge, R.id.kgf, "");
+        assertFalse(gauge.findViewById(R.id.save).isEnabled());
+        click(gauge, R.id.kindDial);
+        int[] fields = {R.id.a1, R.id.a2, R.id.a3, R.id.b1, R.id.b2, R.id.b3};
+        String[] dial = {"316", "317", "316", "322", "320", "322"};  // FL-01 at 20 C in the trial: 88.37 kgf
+        for (int i = 0; i < 6; i++) {
+            assertFalse(i > 3 && !gauge.findViewById(R.id.save).isEnabled());  // one reading per side is enough
+            type(gauge, fields[i], dial[i]);
+        }
+        shot("22-gauge");
+        device.runOnMainSync(() -> {
+            gauge.findViewById(R.id.b3).requestFocus();
+            gauge.getSystemService(android.view.inputmethod.InputMethodManager.class).showSoftInput(gauge.findViewById(R.id.b3), 0);
+        });
+        Thread.sleep(2000);
+        shot("22-keyboard");
+        click(gauge, R.id.save);
+        waitFor(() -> text(measure, R.id.number).equals("88"));  // also the plucks from before
+        waitFor(() -> text(measure, R.id.status).equals(app.getString(R.string.listening)));
+        again(measure, 6);
+        assertEquals("88", text(measure, R.id.number));
+        assertTrue(text(measure, R.id.hz), text(measure, R.id.hz).contains("+2.3"));  // 88.37 - 86.02 = 2.35
+        shot("23-adjusted");
+
+        click(measure, R.id.next);
+        assertEquals("–", text(measure, R.id.number));
+        pluck(measure, "ten-spoke-08", 351.62);
+        assertEquals("86", text(measure, R.id.number));  // no gauge reading for FL-02
+        click(measure, R.id.previous);
+        assertEquals("88", text(measure, R.id.number));
+        UiAutomation automation = device.getUiAutomation();
+        Activity wide = open(MeasureActivity.class, () -> automation.setRotation(UiAutomation.ROTATION_FREEZE_90));
+        waitFor(() -> text(wide, R.id.number).equals("88"));
+        Thread.sleep(2000);
+        shot("29-landscape-24");
+        Activity turned = open(MeasureActivity.class, () -> automation.setRotation(UiAutomation.ROTATION_FREEZE_0));
+        waitFor(() -> text(turned, R.id.number).equals("88") && text(turned, R.id.spoke).equals("FL-01"));
+
+        // A pluck that was made before going on to the next spoke still belongs to the spoke before.
+        device.runOnMainSync(() -> turned.findViewById(R.id.spoke).performClick());
+        shot("24-choose");
+        device.getUiAutomation().performGlobalAction(android.accessibilityservice.AccessibilityService.GLOBAL_ACTION_BACK);
+        Thread.sleep(1000);
+        try (InputStream in = device.getContext().getAssets().open("audio/ten-spoke-08.wav")) {
+            short[] pcm = Wav.read(in);
+            mic.play(pcm);
+            Thread.sleep((new PluckAnalyzer().analyze(pcm, 1).pluck * 1000L) / PluckAnalyzer.FS + 200);
+        }
+        click(turned, R.id.next);
+        waitFor(() -> rows("spoke_name = 'FL-01'") == 7);
+        assertEquals(1, rows("spoke_name = 'FL-02'"));
+        device.runOnMainSync(turned::finish);
+
+        List<Pluck> all = PluckStore.IO.submit(() -> PluckStore.get(app).all()).get();
+        Pluck first = all.get(7), sixth = all.get(2);
+        assertEquals(88.37, first.now, .005);  // the stored rows of this session follow the gauge, like the screen
+        assertEquals(86.02, first.kgf, .005);
+        assertEquals(24, sixth.celsius, 0);
+        assertEquals(88.37, sixth.now, .005);
+        assertEquals(88.37 - 4 * .6121, sixth.at20, .006);
+        assertEquals(86.02, sixth.kgf, .005);
+        checkZip(all);
+        open(HistoryActivity.class, () -> app.startActivity(intent(HistoryActivity.class)));
+        Thread.sleep(500);
+        shot("25-history");
+        Activity detail = open(DetailActivity.class, () -> app.startActivity(intent(DetailActivity.class).putExtra("id", sixth.id)));
+        waitFor(() -> detail.findViewById(R.id.analysis).getVisibility() == View.VISIBLE);
+        shot("26-detail");
+
+        app.getSharedPreferences("settings", Context.MODE_PRIVATE).edit().putInt("length", 285).commit();
+        Activity other = launch(MeasureActivity.class);
+        waitFor(() -> text(other, R.id.status).equals(app.getString(R.string.listening)));
+        click(other, R.id.next);
+        assertTrue(text(other, R.id.message), text(other, R.id.message).contains("263"));  // another wheel: not used
+        shot("28-other-settings");
+        device.runOnMainSync(other::finish);
+        app.getSharedPreferences("settings", Context.MODE_PRIVATE).edit().putInt("length", 263).commit();
+
+        Activity last = launch(MeasureActivity.class);
+        assertEquals(app.getString(R.string.no_spoke), text(last, R.id.spoke));  // never guesses the spoke
+        click(last, R.id.next);
+        Activity remove = open(CalibrateActivity.class, () -> last.findViewById(R.id.gauge).performClick());
+        waitFor(() -> remove.findViewById(R.id.existing).getVisibility() == View.VISIBLE);
+        shot("27-existing");
+        click(remove, R.id.remove);
+        waitFor(() -> remove.isFinishing());
+        assertTrue(PluckStore.IO.submit(() -> PluckStore.get(app).calibrations()).get().isEmpty());
     }
 
     @Test public void rotationKeepsTheReading() throws Exception {
@@ -227,13 +344,33 @@ public class MeasureFlowTest {
 
     /** Plays a clip and waits for its reading. Returns the frequency. */
     private double pluck(Activity measure, String clip, double hz) throws Exception {
+        play(clip);
+        waitFor(() -> text(measure, R.id.hz).equals(String.format(java.util.Locale.ROOT, "%.1f Hz", hz)));
+        assertEquals(String.valueOf(Math.round(Spoke.TESTED.kgf(hz))), text(measure, R.id.number));
+        return hz;
+    }
+
+    private void play(String clip) throws Exception {
         try (InputStream in = device.getContext().getAssets().open("audio/" + clip + ".wav")) {
             Thread.sleep(1000);  // room noise, so that the app is ready again
             mic.play(Wav.read(in));
         }
-        waitFor(() -> text(measure, R.id.hz).equals(String.format(java.util.Locale.ROOT, "%.1f Hz", hz)));
-        assertEquals(String.valueOf(Math.round(Spoke.TESTED.kgf(hz))), text(measure, R.id.number));
-        return hz;
+    }
+
+    /** The same clip once more, for FL-01. Waits for the row, because the screen stays the same. */
+    private void again(Activity measure, int count) throws Exception {
+        play("ten-spoke-08");
+        waitFor(() -> rows("spoke_name = 'FL-01'") == count);
+        assertTrue(text(measure, R.id.hz), text(measure, R.id.hz).startsWith("351.6 Hz"));
+    }
+
+    private long rows(String where) {
+        return android.database.DatabaseUtils.queryNumEntries(PluckStore.get(app).getReadableDatabase(), "pluck", where);
+    }
+
+    private void type(Activity a, int id, String text) {
+        device.runOnMainSync(() -> ((TextView) a.findViewById(id)).setText(text));
+        device.waitForIdleSync();
     }
 
     private static short[] knock() {
@@ -256,7 +393,7 @@ public class MeasureFlowTest {
                 if (e.getName().endsWith(".wav")) wavs++;
                 else {
                     String[] lines = entry.toString("UTF-8").split("\r\n");
-                    rows = lines.length - 1;
+                    if (e.getName().equals("plucks.csv")) rows = lines.length - 1;
                     for (String line : lines) assertEquals(line, lines[0].split(",", -1).length, line.split(",", -1).length);
                 }
             }

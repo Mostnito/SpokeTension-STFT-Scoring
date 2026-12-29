@@ -61,6 +61,26 @@
         <item name="strokeColor">@color/accent</item>
     </style>
 
+    <style name="Flat" parent="Widget.Material3.Button.TextButton">
+        <item name="android:layout_width">wrap_content</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:minHeight">48dp</item>
+        <item name="android:minWidth">56dp</item>
+        <item name="android:textSize">18sp</item>
+    </style>
+
+    <style name="Number" parent="Widget.AppCompat.EditText">
+        <item name="android:layout_width">0dp</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:layout_weight">1</item>
+        <item name="android:minHeight">56dp</item>
+        <item name="android:inputType">numberDecimal</item>
+        <item name="android:maxLength">6</item>
+        <item name="android:textSize">22sp</item>
+        <item name="android:textColor">@color/ink</item>
+        <item name="android:textColorHint">@color/ink_soft</item>
+    </style>
+
     <style name="Choice" parent="Widget.Material3.Button.OutlinedButton">
         <item name="android:layout_width">0dp</item>
         <item name="android:layout_height">match_parent</item>

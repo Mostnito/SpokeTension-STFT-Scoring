@@ -1,0 +1,85 @@
+﻿method,test,spoke,temp_C,app_kgf,corrected_kgf,gauge_kgf,error_kgf
+0 none,nothing tuned,FL-01,20,85.13,85.13,88.37,-3.24
+0 none,nothing tuned,FR-02,20,86.03,86.03,86.11,-0.08
+0 none,nothing tuned,FR-04,20,45.23,45.23,47.68,-2.44
+0 none,nothing tuned,FL-01,24,87.67,87.67,93.56,-5.89
+0 none,nothing tuned,FR-02,24,91.73,91.73,90.29,+1.44
+0 none,nothing tuned,FR-04,24,47.53,47.53,50.50,-2.96
+1 thermal length (physics),nothing tuned,FL-01,20,85.13,85.13,88.37,-3.24
+1 thermal length (physics),nothing tuned,FR-02,20,86.03,86.03,86.11,-0.08
+1 thermal length (physics),nothing tuned,FR-04,20,45.23,45.23,47.68,-2.44
+1 thermal length (physics),nothing tuned,FL-01,24,87.67,87.67,93.56,-5.89
+1 thermal length (physics),nothing tuned,FR-02,24,91.73,91.74,90.29,+1.45
+1 thermal length (physics),nothing tuned,FR-04,24,47.53,47.54,50.50,-2.96
+2 temperature slope,same data,FL-01,20,85.13,85.13,88.37,-3.24
+2 temperature slope,same data,FR-02,20,86.03,86.03,86.11,-0.08
+2 temperature slope,same data,FR-04,20,45.23,45.23,47.68,-2.44
+2 temperature slope,same data,FL-01,24,87.67,90.14,93.56,-3.42
+2 temperature slope,same data,FR-02,24,91.73,94.21,90.29,+3.91
+2 temperature slope,same data,FR-04,24,47.53,50.01,50.50,-0.49
+2 temperature slope,leave one spoke out,FL-01,20,85.13,85.13,88.37,-3.24
+2 temperature slope,leave one spoke out,FR-02,20,86.03,86.03,86.11,-0.08
+2 temperature slope,leave one spoke out,FR-04,20,45.23,45.23,47.68,-2.44
+2 temperature slope,leave one spoke out,FL-01,24,87.67,88.43,93.56,-5.13
+2 temperature slope,leave one spoke out,FR-02,24,91.73,96.16,90.29,+5.87
+2 temperature slope,leave one spoke out,FR-04,24,47.53,49.76,50.50,-0.74
+3 offset,same data,FL-01,20,85.13,87.33,88.37,-1.04
+3 offset,same data,FR-02,20,86.03,88.23,86.11,+2.12
+3 offset,same data,FR-04,20,45.23,47.43,47.68,-0.25
+3 offset,same data,FL-01,24,87.67,89.86,93.56,-3.70
+3 offset,same data,FR-02,24,91.73,93.93,90.29,+3.64
+3 offset,same data,FR-04,24,47.53,49.73,50.50,-0.77
+3 offset,leave one spoke out,FL-01,20,85.13,86.14,88.37,-2.23
+3 offset,leave one spoke out,FR-02,20,86.03,89.67,86.11,+3.56
+3 offset,leave one spoke out,FR-04,20,45.23,47.17,47.68,-0.50
+3 offset,leave one spoke out,FL-01,24,87.67,88.68,93.56,-4.88
+3 offset,leave one spoke out,FR-02,24,91.73,95.37,90.29,+5.08
+3 offset,leave one spoke out,FR-04,24,47.53,49.47,50.50,-1.02
+4 scale,same data,FL-01,20,85.13,87.36,88.37,-1.01
+4 scale,same data,FR-02,20,86.03,88.29,86.11,+2.18
+4 scale,same data,FR-04,20,45.23,46.42,47.68,-1.26
+4 scale,same data,FL-01,24,87.67,89.96,93.56,-3.60
+4 scale,same data,FR-02,24,91.73,94.14,90.29,+3.84
+4 scale,same data,FR-04,24,47.53,48.78,50.50,-1.72
+4 scale,leave one spoke out,FL-01,20,85.13,85.66,88.37,-2.71
+4 scale,leave one spoke out,FR-02,20,86.03,90.70,86.11,+4.59
+4 scale,leave one spoke out,FR-04,20,45.23,46.21,47.68,-1.46
+4 scale,leave one spoke out,FL-01,24,87.67,88.21,93.56,-5.35
+4 scale,leave one spoke out,FR-02,24,91.73,96.71,90.29,+6.42
+4 scale,leave one spoke out,FR-04,24,47.53,48.56,50.50,-1.93
+5 offset + slope,same data,FL-01,20,85.13,87.05,88.37,-1.32
+5 offset + slope,same data,FR-02,20,86.03,87.95,86.11,+1.84
+5 offset + slope,same data,FR-04,20,45.23,47.15,47.68,-0.52
+5 offset + slope,same data,FL-01,24,87.67,90.14,93.56,-3.42
+5 offset + slope,same data,FR-02,24,91.73,94.21,90.29,+3.91
+5 offset + slope,same data,FR-04,24,47.53,50.01,50.50,-0.49
+5 offset + slope,leave one spoke out,FL-01,20,85.13,86.39,88.37,-1.98
+5 offset + slope,leave one spoke out,FR-02,20,86.03,88.87,86.11,+2.77
+5 offset + slope,leave one spoke out,FR-04,20,45.23,46.89,47.68,-0.79
+5 offset + slope,leave one spoke out,FL-01,24,87.67,88.43,93.56,-5.13
+5 offset + slope,leave one spoke out,FR-02,24,91.73,96.16,90.29,+5.87
+5 offset + slope,leave one spoke out,FR-04,24,47.53,49.76,50.50,-0.74
+6 scale + slope,same data,FL-01,20,85.13,87.14,88.37,-1.24
+6 scale + slope,same data,FR-02,20,86.03,88.06,86.11,+1.95
+6 scale + slope,same data,FR-04,20,45.23,46.30,47.68,-1.38
+6 scale + slope,same data,FL-01,24,87.67,90.17,93.56,-3.39
+6 scale + slope,same data,FR-02,24,91.73,94.36,90.29,+4.07
+6 scale + slope,same data,FR-04,24,47.53,48.89,50.50,-1.60
+6 scale + slope,leave one spoke out,FL-01,20,85.13,86.19,88.37,-2.18
+6 scale + slope,leave one spoke out,FR-02,20,86.03,89.61,86.11,+3.50
+6 scale + slope,leave one spoke out,FR-04,20,45.23,46.10,47.68,-1.57
+6 scale + slope,leave one spoke out,FL-01,24,87.67,87.74,93.56,-5.82
+6 scale + slope,leave one spoke out,FR-02,24,91.73,97.80,90.29,+7.51
+6 scale + slope,leave one spoke out,FR-04,24,47.53,48.67,50.50,-1.83
+3 offset,tuned on 17 other spokes,FL-01,20,85.13,85.81,88.37,-2.56
+3 offset,tuned on 17 other spokes,FR-02,20,86.03,86.71,86.11,+0.60
+3 offset,tuned on 17 other spokes,FR-04,20,45.23,45.91,47.68,-1.77
+3 offset,tuned on 17 other spokes,FL-01,24,87.67,88.34,93.56,-5.22
+3 offset,tuned on 17 other spokes,FR-02,24,91.73,92.41,90.29,+2.12
+3 offset,tuned on 17 other spokes,FR-04,24,47.53,48.21,50.50,-2.29
+4 scale,tuned on 17 other spokes,FL-01,20,85.13,85.94,88.37,-2.43
+4 scale,tuned on 17 other spokes,FR-02,20,86.03,86.85,86.11,+0.74
+4 scale,tuned on 17 other spokes,FR-04,20,45.23,45.66,47.68,-2.01
+4 scale,tuned on 17 other spokes,FL-01,24,87.67,88.50,93.56,-5.06
+4 scale,tuned on 17 other spokes,FR-02,24,91.73,92.60,90.29,+2.31
+4 scale,tuned on 17 other spokes,FR-04,24,47.53,47.98,50.50,-2.51

@@ -2,10 +2,11 @@
 
 [ภาษาไทย](how-it-works-th.md)
 
-The app listens to a plucked spoke, finds its frequency (Hz) and converts it to tension (kgf). It works in 5 steps:
+The app listens to a plucked spoke, finds its frequency (Hz) and converts it to tension (kgf). It works in 7 steps:
 
 ```
-Microphone → one clip per pluck → Hz by STFT + scoring → kgf → compare with the target
+Microphone → one clip per pluck → Hz by STFT + scoring → kgf
+     → add the gap to the gauge (if known) → value at 20 °C → compare with the target
 ```
 
 ## 1. Record
@@ -122,9 +123,76 @@ This has not been checked against a tension meter. The app therefore shows an "e
 
 Code: [Spoke.java](../app/src/main/java/com/spoketension/stft/model/Spoke.java), [Material.java](../app/src/main/java/com/spoketension/stft/model/Material.java)
 
-## 5. Compare with the target
+## 5. Adjust to a gauge (optional)
 
-- The kgf is rounded to a whole number first, then
+The gap between the app and a tension gauge partly repeats from one day to the next. Enter one gauge reading for a spoke, and the app remembers the gap and adds it whenever that spoke is measured:
+
+```
+T now = app now + (gauge − app on the day they were compared)
+```
+
+How: choose the spoke on the measure screen (for example FL-01) → pluck it 5 times → "Enter gauge reading" → type kgf, or the dial readings in 0.01 mm for sides A and B.
+
+- The app value of that day is the median of the plucks that lie within 4 % of the newest one. At least 5 are needed, out of the latest 7, so that one stray pluck cannot spoil the spoke for good. On the 198 recordings this took 6 plucks on average.
+- After turning the nipple, pluck 5 times again before using the gauge. Once you have plucked again, the app notices most turns of 6 % or more, but not small ones. Without a new pluck it cannot notice a turn at all.
+- Dial readings use the team's curve `T = 24.9188 x² − 82.7259 x + 98.8178` (x in mm), made for 50 to 150 kgf.
+- The app warns when gauge and app are more than 10 % apart, and refuses to save above 30 %.
+- It asks for a new comparison when the spoke has changed by more than 20 % since.
+- Names: F = front, B = rear, L/R = left/right. The app cannot tell which spoke you pluck, and it keeps one gap per name. For another wheel, enter new gauge readings or choose "Any spoke". A gap is only used with the same wheel, length, thickness and material as on the day of the comparison.
+
+Result of the trial with 3 spokes at 24 °C (compared at 20 °C): the mean error fell from 3.43 to 1.56 kgf, or from 4.4 % to 2.0 % of the mean tension. With a comparison from another day it was 1.81 to 2.48 kgf.
+
+It helps on average, not for every spoke. Two of the three spokes read low every time, but for FR-02 the gap changed sign, and with the comparison of 20 °C its error at 24 °C grew from 1.44 to 1.52 kgf. The gaps moved by 1.7 to 3.7 kgf between occasions.
+
+Code: [Calibration.java](../app/src/main/java/com/spoketension/stft/model/Calibration.java), [CalibrateActivity.java](../app/src/main/java/com/spoketension/stft/ui/CalibrateActivity.java)
+
+## 6. Temperature: the value at 20 °C
+
+When a wheel warms up, the aluminium rim grows more than the steel spokes, so the spokes really get tighter, and they sound higher. **The tension from the sound is therefore already right for that moment and needs no temperature correction.** Temperature matters when the tension is compared with another temperature, such as a target meant for 20 °C:
+
+```
+T at 20 °C = T now − k · (t − 20)
+```
+
+k = 0.612 kgf per °C for the tested spoke. It comes from textbook values, not from a fit:
+
+```
+k = E·a · (α_rim − α_spoke) · K_rim / (K_rim + K_spokes) / 9.80665
+K_rim = 2π · E_rim · A / R        K_spokes = 20 · E·a / L        a = π · d² / 4
+```
+
+| Symbol | Value used |
+|---|---|
+| E, α of the spoke | steel 200 GPa, 11.5×10⁻⁶ (aluminium 71.7, 23.6 · titanium 113.8, 8.6) |
+| E, α of the rim | aluminium 69 GPa, 23.1×10⁻⁶ |
+| Rim cross-section A and radius R | 160 mm², 311 mm (assumed) |
+| Number of spokes | 20 (assumed) |
+
+The screen therefore shows two values:
+
+- **The large number** is the tension now. Compare it with a gauge directly.
+- **"At 20 °C"** is compared with the target and sets the colour.
+
+Why the large number is not converted: for spokes adjusted to a gauge, the trial at 24 °C shows that the temperatures must match (mean error of 3 spokes, kgf).
+
+| App at 24 °C | Against the gauge at 24 °C | Against the gauge at 20 °C |
+|---|---|---|
+| As it is | 3.43 | 2.16 |
+| Only converted to 20 °C | 4.92 | 2.97 |
+| Only adjusted to the gauge | **1.56** | 3.51 * |
+| Adjusted to the gauge, then converted to 20 °C | 3.00 | **1.16** * |
+
+\* These two compare the app with itself, because the gauge reading at 20 °C was also used to set the gap. With a gap from another day, the converted value was 0.82 to 2.02 kgf from the gauge at 20 °C, and 2.25 to 2.93 kgf without the conversion.
+
+Bold is what the app shows for a spoke with a gauge reading. For any other spoke it shows the first two rows: 3.43 for the large number and 2.97 for "At 20 °C". For those three spokes the conversion alone did not bring the app closer to the gauge (2.16 without it).
+
+Use the temperature of the rim and spokes. The room temperature will do once the wheel has stood there long enough to be equally warm, but not right after riding, braking or standing in the sun. In theory, a rim that is only 1 °C warmer than the spokes changes the tension by about 1.2 kgf.
+
+Code: [Temperature.java](../app/src/main/java/com/spoketension/stft/model/Temperature.java)
+
+## 7. Compare with the target
+
+- The value at 20 °C is rounded to a whole number first, then
   - **difference** = kgf − target
   - **%** = difference ÷ target × 100 (rounded to a whole number)
 - Example: 86 − 110 = −24, and 24 ÷ 110 ≈ 22 %, so the app shows "Loose 24 (−22%)".
@@ -146,7 +214,11 @@ Code: [Deviation.java](../app/src/main/java/com/spoketension/stft/model/Deviatio
 
 ## Known limits
 
+- k assumes carbon steel spokes and an aluminium rim. For stainless spokes theory gives about half (0.30 kgf per °C), and for a carbon rim k does not hold at all. Leave the temperature at 20 °C to switch the conversion off. A magnet attracts the tested spokes, which suggests carbon steel but does not prove it.
+- The gauge and temperature results come from 3 spokes of one front wheel, warmed once from 20 to 24 °C. Outside that range nothing has been tested.
+- Nobody has tested whether the gap still holds after the nipple has been turned.
+- For a spoke that was never compared with a gauge, no correction beat the plain app in the leave-one-spoke-out test (best 3.66 against 3.43 kgf at 24 °C, see the [report, in Thai](tuning_bundle_v2/TEMPERATURE_REPORT.md)), so the app adds nothing.
 - A single pluck is off by 3.5 % on average, by at most 9.5 % in 95 % of cases, and by up to 62 % in the worst case. The 2.15 % in the report is the median of 10 plucks per spoke.
 - Speech can be read as a spoke. Keep quiet while measuring, or pause listening first.
 - A very loose spoke can still give a normal-looking number when its real tone is weaker than the tone 2 or 3 times higher.
-- Not yet tried on a real phone and wheel. All tests use recorded sound files.
+- The readings of the temperature trial come from the team's phone app, which uses the same weights and formula. This app, including its live pluck detection, has only been tested with recorded sound files, not yet on a real phone and wheel.

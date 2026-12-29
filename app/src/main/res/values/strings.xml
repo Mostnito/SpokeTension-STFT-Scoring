@@ -70,4 +70,42 @@
     <string name="tone_level">Loudness (dB)</string>
     <string name="tone_score">Score</string>
     <string name="chosen" translatable="false">✓ %1$s</string>
+    <string name="temperature">Wheel temperature</string>
+    <string name="temperature_help">Of the rim and spokes. The room temperature will do once the wheel has stood there long enough, not right after riding, braking or sun. Used to work out the tension at 20 °C, which is compared with the target.</string>
+    <string name="temperature_range">Tried only from 20 to 24 °C. Further away, the value at 20 °C is less certain.</string>
+    <string name="value_c" translatable="false">%1$s °C</string>
+    <string name="kgf_now">kgf now, at %1$s</string>
+    <string name="at_20">At 20 °C: %1$d kgf</string>
+    <string name="target_20">Target %1$d kgf at 20 °C</string>
+    <string name="no_spoke">Any spoke</string>
+    <string name="choose_spoke">Which spoke?</string>
+    <string name="previous_spoke">Previous spoke</string>
+    <string name="next_spoke">Next spoke</string>
+    <string name="step_sound">Sound %1$s kgf</string>
+    <string name="step_gauge">gauge correction %1$s</string>
+    <string name="step_20">to 20 °C %1$s</string>
+    <string name="enter_gauge">Enter gauge reading</string>
+    <string name="gauge_title">Gauge reading · %1$s</string>
+    <string name="gauge_help">Measure this spoke with your tension gauge right after plucking, at the same temperature. If you turned the nipple, pluck 5 times again first. The app remembers the difference under this spoke name and adds it every time. For another wheel, enter new readings or choose “Any spoke”.</string>
+    <string name="gauge_app">The app reads %1$s kgf (middle of %2$d plucks)</string>
+    <string name="gauge_more">Go back and pluck this spoke until %1$d readings are close to the latest one. So far: %2$d.</string>
+    <string name="gauge_dial">Dial (0.01 mm)</string>
+    <string name="gauge_kgf_hint">Tension, kgf</string>
+    <string name="side_a">Side A</string>
+    <string name="side_b">Side B</string>
+    <string name="dial_reading">%1$s, reading %2$d</string>
+    <string name="dial_help">For example 312 for 3.12 mm. Both sides are needed, one reading per side is enough. Uses the gauge curve of our team, made for 50 to 150 kgf.</string>
+    <string name="gauge_result">Gauge %1$s kgf. The app will correct this spoke by %2$s kgf.</string>
+    <string name="gauge_large" formatted="false">That is more than 10% apart. Check the numbers and the vibrating length before you save.</string>
+    <string name="gauge_refused" formatted="false">More than 30% apart, so it cannot be saved. Check the numbers, the vibrating length and that it is the same spoke.</string>
+    <string name="gauge_existing">In use: %1$s kgf, adjusts %2$s kgf (%3$s)</string>
+    <string name="gauge_remove">Stop using it</string>
+    <string name="save">Save</string>
+    <string name="gauge_old" formatted="false">This spoke changed by more than 20% since the gauge reading, so the adjustment may no longer fit. Enter a new gauge reading.</string>
+    <string name="temperature_never">Not set yet. Slide to the temperature of the wheel.</string>
+    <string name="temperature_old">Set on %1$s. Check it before you start.</string>
+    <string name="spoke_names">F front, B rear, L left, R right. Always count 01 from the same place, for example the first spoke after the valve hole.</string>
+    <string name="gauge_choose">Choose a spoke to use a gauge reading</string>
+    <string name="gauge_other">The gauge reading of this spoke was made with other settings (%1$s), so it is not used now. Enter a new one if you need it.</string>
+    <string name="dial_missing">Enter at least one reading per side, from 200 to 450.</string>
 </resources>

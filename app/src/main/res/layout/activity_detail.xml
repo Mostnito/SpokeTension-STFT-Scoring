@@ -30,6 +30,8 @@
 
             <TextView android:id="@+id/target" style="@style/Label" android:textColor="@color/ink" tools:text="Target 110 kgf · Loose 13 (−12%)" />
 
+            <TextView android:id="@+id/steps" style="@style/Label" tools:text="Sound 87.7 kgf · gauge +3.2 · to 20 °C −2.4" />
+
             <TextView android:id="@+id/spec" style="@style/Label" tools:text="Front · 263 mm · 2.0 mm · Steel" />
 
             <TextView android:id="@+id/time" style="@style/Label" tools:text="22 Dec, 14:05" />
